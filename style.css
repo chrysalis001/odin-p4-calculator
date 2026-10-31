@@ -1,0 +1,48 @@
+* {
+    box-sizing: border-box;
+    border: 1px solid black;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#title {
+    font-size: 64px;
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+}
+
+#chassis {
+    width: 720px;
+    height: 720px;
+    display: flex;
+    flex-direction: column;
+}
+
+#display {
+    display: flex;
+    justify-content: flex-end;
+    height: 100px;
+    align-items: center;
+    margin: 10px;
+    font-size: 64px;
+}
+
+#keypad {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px; 
+    margin: 10px;
+}
+
+button {
+    width: 160px;
+    height: 100px;
+    font-size: 48px;
+}
