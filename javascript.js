@@ -52,8 +52,14 @@ keypad.addEventListener('click', (event) => {
 function takeInput(key) {
 // handle numeric keys
 	if (Object.hasOwn(numbers, key) && value.input.length < 18) {
-		value.input = value.input + toDigit(key);
-		display(value.input);
+		if (value.input == "0") {
+			value.input = toDigit(key);
+			display(value.input);
+		}
+		else {
+			value.input = value.input + toDigit(key);
+			display(value.input);
+		}
 	}
 // handle operator and '=' keys
 	else if (Object.hasOwn(operations, key)) {
@@ -65,8 +71,14 @@ function takeInput(key) {
 		// subsequent operators
 		else if (value.first != undefined && value.input != "") {
 			value.second = Number(value.input);
-			value.first = calculate();
-			display(value.first);
+			value.first = Number(calculate().toPrecision(14));
+			if (value.first == "GTFO") {
+				clearAll();
+				display("GTFO");
+			}
+			else {
+				display(value.first);
+			}
 		}
 	value.operator = key;
 	value.input = "";
@@ -95,16 +107,32 @@ function takeInput(key) {
 	// .
 	else if (key == "decimal") {
 		if (!value.input.includes(".")) {
-			value.input = value.input + ".";
-			display(value.input);
+			if (value.input == "") {
+				value.input = "0.";
+				display(value.input);
+			}
+			else {
+				value.input = value.input + ".";
+				display(value.input);
+			}
 		}
 	}
 	// +/-
 	else if (key == "minus") {
+		// input is 0
+		if (value.input == "0" || value.input == "") {
+			return;
+		}
+		// input is positive
 		if (!value.input.includes("-")) {
-			value.input = "-" + value.input;
+			value.input = '-' + value.input;
 			display(value.input);
 		}
+		// input is negative
+		else {
+			value.input = value.input.slice(1);
+			display(value.input);
+		}	
 	}
 }
 
