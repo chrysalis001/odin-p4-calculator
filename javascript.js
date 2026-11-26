@@ -71,7 +71,7 @@ function takeInput(key) {
 		// subsequent operators
 		else if (value.first != undefined && value.input != "") {
 			value.second = Number(value.input);
-			value.first = Number(calculate().toPrecision(14));
+			value.first = calculate()
 			if (value.first == "GTFO") {
 				clearAll();
 				display("GTFO");
